@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 NBA Playoffs Pool · Elliott · JD · Kevin · Sean</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏀</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nb:#1D428A;--nr:#C8102E;--gold:#FFB81C;--bg:#07090f;
+  --card:#0e1220;--card2:#131828;--bdr:#1e2a45;
+  --dim:#4a5568;--mid:#8892a4;--txt:#dce3ef;--wht:#f0f4ff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'Barlow',sans-serif;font-size:14px;min-height:100vh}
+a{color:inherit;text-decoration:none}a:hover{opacity:.85}
+.hd{background:var(--nb);position:relative;overflow:hidden;padding:12px 16px 10px}
+.hd::before{content:'';position:absolute;right:-40px;top:-60px;width:220px;height:220px;border:28px solid rgba(200,16,46,.15);border-radius:50%}
+.hd::after{content:'';position:absolute;right:40px;top:-20px;width:140px;height:140px;border:18px solid rgba(255,255,255,.07);border-radius:50%}
+.hd-i{position:relative;z-index:1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nba-b{background:var(--nr);color:#fff;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:14px;letter-spacing:1px;padding:3px 9px;border-radius:3px;flex-shrink:0}
+.hd-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;letter-spacing:1px;color:#fff;line-height:1.1}
+.hd-sub{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:10px;color:var(--gold);letter-spacing:2px;margin-top:2px}
+.hd-r{margin-left:auto;text-align:right}
+.hd-upd{font-size:9px;color:rgba(255,255,255,.45)}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-right:5px;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.stripe{height:4px;background:linear-gradient(90deg,var(--nr) 50%,var(--gold) 50%)}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--bdr);padding:0 14px;gap:2px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:10px 12px;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;user-select:none}
+.tab:hover{color:var(--mid)}.tab.active{color:#fff;border-bottom-color:var(--nr)}
+.race-tab{color:var(--gold)!important}.race-tab.active{border-bottom-color:var(--gold)!important}
+.main{padding:12px 14px;max-width:1100px;margin:0 auto}
+.sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+@media(max-width:640px){.sc-grid{grid-template-columns:repeat(2,1fr)}}
+.sc{background:var(--card);border:1px solid var(--bdr);border-radius:8px;padding:10px 12px;position:relative}
+.sc-rank{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:26px;line-height:1}
+.sc-owner{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.sc-pts{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:18px;margin-top:4px}
+.sc-lbl{font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.bar-bg{height:3px;background:var(--bdr);border-radius:2px;margin-top:6px}
+.bar-fill{height:3px;border-radius:2px;transition:width .4s ease}
+.shd{display:flex;align-items:center;gap:8px;margin:4px 0 10px}
+.shd-l{flex:1;height:1px;background:var(--bdr)}
+.shd-txt{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.tbl-wrap{background:var(--card);border:1px solid var(--bdr);border-radius:8px;overflow:hidden;margin-bottom:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--nb);padding:7px 10px;text-align:left;background:#0a0f1c;border-bottom:1px solid var(--bdr)}
+th.r{text-align:right}
+td{padding:8px 10px;border-bottom:1px solid rgba(30,42,69,.4);font-size:12px;vertical-align:middle}
+td.r{text-align:right}tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:rgba(19,24,40,.5)}
+.plink:hover .pname{color:var(--gold);text-decoration:underline}
+.pname{font-weight:600;color:var(--wht);font-size:13px;transition:color .1s}
+.pteam-r{font-size:10px;color:var(--mid);margin-top:1px}
+.owner-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:middle}
+.pts-v{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px}
+.pill{font-size:9px;font-weight:700;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;padding:2px 6px;border-radius:10px;white-space:nowrap}
+.p-act{background:rgba(29,66,138,.25);color:#6ea3f5;border:1px solid rgba(29,66,138,.4)}
+.p-inj{background:rgba(200,16,46,.15);color:#f87171;border:1px solid rgba(200,16,46,.3)}
+.p-elim{background:rgba(74,85,104,.2);color:var(--dim);border:1px solid var(--bdr);text-decoration:line-through}
+.p-live{background:rgba(0,200,0,.12);color:#4ade80;border:1px solid rgba(0,200,0,.25);animation:pulse 1.5s infinite}
+.t-block{background:var(--card);border:1px solid var(--bdr);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.t-hdr{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--bdr)}
+.t-rank{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:22px;width:28px;line-height:1}
+.t-owner{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:var(--wht)}
+.t-total{margin-left:auto;text-align:right}
+.t-pts{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:19px}
+.t-lbl-s{font-size:9px;color:var(--dim);letter-spacing:1px;text-transform:uppercase}
+.mc{background:var(--card);border:1px solid var(--bdr);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.mc-top{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--card2);border-bottom:1px solid var(--bdr);gap:8px;flex-wrap:wrap}
+.mc-conf{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;color:var(--dim)}
+.mc-series-lbl{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:1px}
+.mc-status{font-size:9px;color:var(--mid)}
+.mc-body{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:10px 12px;gap:8px}
+.m-seed{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:9px;color:var(--dim);letter-spacing:1px}
+.m-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;color:var(--wht)}
+.m-rec{font-size:10px;color:var(--mid)}
+.m-dots-col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.dot-row{display:flex;gap:3px}
+.sd{width:8px;height:8px;border-radius:50%;background:var(--bdr)}
+.sd.h{background:var(--nb)}.sd.a{background:var(--nr)}
+.m-vs{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:10px;color:var(--dim);text-align:center;margin-bottom:2px}
+.mc-pool{padding:6px 12px 10px;border-top:1px solid var(--bdr)}
+.pool-lbl{font-size:9px;color:var(--dim);margin-bottom:5px;letter-spacing:1px;font-weight:700;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:600;border:1px solid;transition:opacity .15s}
+.chip:hover{opacity:.8}
+.edit-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:1px;background:rgba(29,66,138,.2);border:1px solid rgba(29,66,138,.4);color:#6ea3f5;padding:3px 8px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.edit-btn:hover{background:rgba(29,66,138,.4)}
+.upd-blk{background:var(--card);border:1px solid var(--bdr);border-radius:8px;margin-bottom:10px;overflow:hidden}
+.upd-hdr{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--bdr)}
+.upd-row{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--bdr);gap:8px;flex-wrap:wrap}
+.upd-row:last-child{border-bottom:none}
+.inp{width:62px;background:var(--card2);border:1px solid var(--bdr);border-radius:4px;color:var(--wht);font-size:13px;font-weight:600;padding:4px 6px;text-align:center}
+.inp:focus{outline:none;border-color:var(--nb)}
+.inp-lbl{font-size:9px;color:var(--dim);text-align:center;margin-top:2px;letter-spacing:.5px;text-transform:uppercase}
+.inp-grp{text-align:center}
+select.inp{width:76px;padding:4px 3px;cursor:pointer;background:var(--card2)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--card2);border:1px solid var(--bdr);border-radius:10px;width:100%;max-width:460px}
+.modal-hd{background:var(--nb);padding:11px 14px;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:#fff;display:flex;justify-content:space-between;align-items:center;border-radius:10px 10px 0 0}
+.modal-x{background:none;border:none;color:rgba(255,255,255,.6);font-size:20px;cursor:pointer;line-height:1}
+.modal-body{padding:14px}
+.modal-2col{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;margin-bottom:14px}
+.modal-vs{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:16px;color:var(--dim);text-align:center;padding-top:20px}
+.modal-seed{font-size:9px;color:var(--dim);margin-bottom:3px;text-transform:uppercase;letter-spacing:1px}
+.modal-tname{font-weight:700;color:var(--wht);font-size:13px;margin-bottom:8px}
+.modal-foot{padding:10px 14px;border-top:1px solid var(--bdr);display:flex;gap:8px;justify-content:flex-end}
+.btn-cancel{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;padding:6px 14px;background:none;border:1px solid var(--bdr);color:var(--mid);border-radius:4px;cursor:pointer}
+.btn-save{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;padding:6px 14px;background:var(--nr);border:none;color:#fff;border-radius:4px;cursor:pointer}
+.race-wrap{padding:8px 0}
+.race-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:28px;color:var(--gold);text-align:center;letter-spacing:2px;margin-bottom:4px;text-shadow:0 0 30px rgba(255,184,28,.3)}
+.race-sub{text-align:center;font-size:11px;color:var(--mid);letter-spacing:1px;margin-bottom:20px;font-family:'Barlow Condensed',sans-serif}
+.race-track{background:var(--card);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;padding:0 0 16px}
+.race-header{background:linear-gradient(135deg,var(--nb),#0f2557);padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.race-header-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:18px;color:#fff;letter-spacing:1px}
+.race-pts-needed{font-size:11px;color:rgba(255,255,255,.6);font-family:'Barlow Condensed',sans-serif}
+.trophy-zone{padding:12px 20px 0;display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-bottom:-8px}
+.trophy-icon{font-size:32px;filter:drop-shadow(0 0 12px rgba(255,184,28,.6))}
+.trophy-label{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;color:var(--gold);letter-spacing:2px}
+.lane{display:flex;align-items:center;padding:14px 20px 0;gap:14px;position:relative}
+.lane-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;min-width:70px;text-align:right}
+.lane-track{flex:1;height:56px;background:var(--card2);border-radius:28px;border:1px solid var(--bdr);position:relative;overflow:hidden}
+.lane-fill{position:absolute;left:0;top:0;bottom:0;border-radius:28px;transition:width 0.8s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;justify-content:flex-end;min-width:56px}
+.lane-avatar{position:absolute;right:-2px;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:3px solid;overflow:hidden;background:var(--card2);display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 16px rgba(0,0,0,.4)}
+.lane-pts{position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;color:rgba(255,255,255,.9);white-space:nowrap;z-index:1}
+.lane-pts-small{font-size:10px;font-weight:600;opacity:.7;margin-left:3px}
+.lane-rank{min-width:28px;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:20px;text-align:center}
+.finish-line{position:absolute;right:0;top:0;bottom:0;width:3px;background:repeating-linear-gradient(180deg,#fff 0 4px,#000 4px 8px);opacity:.4;pointer-events:none}
+.race-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;padding:16px 20px 4px;border-top:1px solid var(--bdr);margin-top:16px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mid)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+.refresh-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 14px;background:var(--card2);border-bottom:1px solid var(--bdr);font-size:10px;color:var(--dim)}
+.refresh-btn{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:10px;letter-spacing:1px;background:none;border:1px solid var(--bdr);color:var(--mid);padding:3px 10px;border-radius:4px;cursor:pointer}
+.refresh-btn:hover{border-color:var(--nb);color:#6ea3f5}
+@media(max-width:500px){.lane-name{min-width:50px;font-size:12px}.lane-pts{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ═══════════════════════════════════════════════════════════════
+// ESPN IDs + helpers
+// ═══════════════════════════════════════════════════════════════
+const ESPN_IDS = {
+  "Victor Wembanyama":5104157,"Jayson Tatum":4065648,"Kevin Durant":3202,
+  "Payton Pritchard":4066441,"James Harden":3992,"Shai Gilgeous-Alexander":4278073,
+  "Jamal Murray":3936299,"Jalen Brunson":3934672,"De'Aaron Fox":4066259,
+  "Derrick White":3062679,"Cade Cunningham":4432816,"Nikola Jokic":3112335,
+  "Jalen Williams":4433236,"Anthony Edwards":4594268,"Karl-Anthony Towns":3136776,
+  "Jaylen Brown":3917376,"Chet Holmgren":4432781,"Donovan Mitchell":3908809,
+  "Jalen Duren":4433621,"Stephon Castle":4899671
+};
+
+function espnUrl(n){const id=ESPN_IDS[n]||ESPN_IDS[strip(n)];return id?`https://www.espn.com/nba/player/_/id/${id}`:`https://www.espn.com/nba`;}
+function strip(s){return s?s.normalize("NFD").replace(/[\u0300-\u036f]/g,""):""}
+
+// ═══════════════════════════════════════════════════════════════
+// OWNER + MATCHUP DATA
+// ═══════════════════════════════════════════════════════════════
+// gamelog: verified per-game points in order [G1, G2, G3, ...]
+// "DNP" = did not play, null = game not yet played
+// Update this alongside nba.js BASELINE after each game night.
+const OWNERS_INIT = [
+  {id:1,name:"Elliott",color:"#C8102E",players:[
+    {name:"Victor Wembanyama",nbaTeam:"San Antonio Spurs",seed:"W2",opp:"Portland Trail Blazers",oppSeed:"W7",ppg:25.0,pts:40,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:35,note:""},{g:2,pts:5,note:"Concussion exit Q2"}]},
+    {name:"Jayson Tatum",     nbaTeam:"Boston Celtics",   seed:"E2",opp:"Philadelphia 76ers",   oppSeed:"E7",ppg:20.0,pts:44,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:25,note:""},{g:2,pts:19,note:""}]},
+    {name:"Kevin Durant",     nbaTeam:"Houston Rockets",  seed:"W5",opp:"LA Lakers",            oppSeed:"W4",ppg:26.0,pts:23,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:"DNP",note:"Knee bruise"},{g:2,pts:23,note:""}]},
+    {name:"Payton Pritchard", nbaTeam:"Boston Celtics",   seed:"E2",opp:"Philadelphia 76ers",   oppSeed:"E7",ppg:17.0,pts:16,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:12,note:""},{g:2,pts:4,note:"0-3 from 3"}]},
+    {name:"James Harden",     nbaTeam:"Cleveland Cavs",   seed:"E4",opp:"Toronto Raptors",      oppSeed:"E5",ppg:23.7,pts:50,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:22,note:""},{g:2,pts:28,note:"5 STL"}]},
+  ]},
+  {id:2,name:"JD",color:"#BEC0C2",players:[
+    {name:"Shai Gilgeous-Alexander",nbaTeam:"OKC Thunder",      seed:"W1",opp:"Phoenix Suns",           oppSeed:"W8",ppg:31.1,pts:62,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:25,note:""},{g:2,pts:37,note:"9 AST"}]},
+    {name:"Jamal Murray",           nbaTeam:"Denver Nuggets",   seed:"W3",opp:"Minnesota Wolves",       oppSeed:"W6",ppg:25.4,pts:60,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:30,note:""},{g:2,pts:30,note:"2-12 Q4"}]},
+    {name:"Jalen Brunson",          nbaTeam:"New York Knicks",  seed:"E3",opp:"Atlanta Hawks",          oppSeed:"E6",ppg:26.0,pts:57,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:28,note:""},{g:2,pts:29,note:"7 AST"}]},
+    {name:"De'Aaron Fox",           nbaTeam:"San Antonio Spurs",seed:"W2",opp:"Portland Trail Blazers", oppSeed:"W7",ppg:18.6,pts:34,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:17,note:"8 AST"},{g:2,pts:17,note:""}]},
+    {name:"Derrick White",          nbaTeam:"Boston Celtics",   seed:"E2",opp:"Philadelphia 76ers",     oppSeed:"E7",ppg:16.0,pts:18,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:10,note:""},{g:2,pts:8,note:"2-10 3PT"}]},
+  ]},
+  {id:3,name:"Kevin",color:"#CD7F32",players:[
+    {name:"Cade Cunningham",   nbaTeam:"Detroit Pistons",  seed:"E1",opp:"Orlando Magic",      oppSeed:"E8",ppg:24.5,pts:66,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:39,note:"Career playoff high"},{g:2,pts:27,note:"11 AST"}]},
+    {name:"Nikola Jokic",      nbaTeam:"Denver Nuggets",   seed:"W3",opp:"Minnesota Wolves",   oppSeed:"W6",ppg:27.7,pts:49,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:25,note:""},{g:2,pts:24,note:"15 REB 8 AST"}]},
+    {name:"Jalen Williams",    nbaTeam:"OKC Thunder",      seed:"W1",opp:"Phoenix Suns",       oppSeed:"W8",ppg:22.0,pts:41,games:2,status:"injured",liveApprox:false,
+     gamelog:[{g:1,pts:22,note:""},{g:2,pts:19,note:"Left hamstring exit Q3"}]},
+    {name:"Anthony Edwards",   nbaTeam:"Minnesota Wolves", seed:"W6",opp:"Denver Nuggets",     oppSeed:"W3",ppg:28.8,pts:52,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:22,note:""},{g:2,pts:30,note:"10 REB"}]},
+    {name:"Karl-Anthony Towns",nbaTeam:"New York Knicks",  seed:"E3",opp:"Atlanta Hawks",      oppSeed:"E6",ppg:21.0,pts:43,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:25,note:"8 REB"},{g:2,pts:18,note:"8 REB"}]},
+  ]},
+  {id:4,name:"Sean",color:"#4A90D9",players:[
+    {name:"Jaylen Brown",    nbaTeam:"Boston Celtics",   seed:"E2",opp:"Philadelphia 76ers",oppSeed:"E7",ppg:28.7,pts:62,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:26,note:""},{g:2,pts:36,note:"Carried offense"}]},
+    {name:"Chet Holmgren",  nbaTeam:"OKC Thunder",      seed:"W1",opp:"Phoenix Suns",      oppSeed:"W8",ppg:17.0,pts:35,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:16,note:""},{g:2,pts:19,note:"8 REB 4 BLK"}]},
+    {name:"Donovan Mitchell",nbaTeam:"Cleveland Cavs",  seed:"E4",opp:"Toronto Raptors",   oppSeed:"E5",ppg:27.9,pts:62,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:32,note:""},{g:2,pts:30,note:"7 REB 5 AST"}]},
+    {name:"Jalen Duren",    nbaTeam:"Detroit Pistons",  seed:"E1",opp:"Orlando Magic",     oppSeed:"E8",ppg:19.5,pts:19,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:8,note:""},{g:2,pts:11,note:"9 REB"}]},
+    {name:"Stephon Castle", nbaTeam:"San Antonio Spurs",seed:"W2",opp:"Portland Trail Blazers",oppSeed:"W7",ppg:16.0,pts:35,games:2,status:"active",liveApprox:false,
+     gamelog:[{g:1,pts:17,note:"7 AST 7 REB"},{g:2,pts:18,note:""}]},
+  ]},
+];
+
+const MATCHUPS_INIT = [
+  {id:"w1",conf:"WEST",home:"OKC Thunder",       homeSeed:"W1",away:"Phoenix Suns",           awaySeed:"W8",hw:0,aw:0,status:"G1 Sun Apr 19 · 3:30 PM ET · ABC",           round:"R1"},
+  {id:"w2",conf:"WEST",home:"San Antonio Spurs", homeSeed:"W2",away:"Portland Trail Blazers", awaySeed:"W7",hw:0,aw:0,status:"G1 Sun Apr 19 · 9:00 PM ET · NBC",           round:"R1"},
+  {id:"w3",conf:"WEST",home:"Denver Nuggets",    homeSeed:"W3",away:"Minnesota Wolves",       awaySeed:"W6",hw:1,aw:0,status:"DEN leads 1-0 · G2 Mon Apr 20 · NBC",         round:"R1"},
+  {id:"w4",conf:"WEST",home:"LA Lakers",         homeSeed:"W4",away:"Houston Rockets",        awaySeed:"W5",hw:1,aw:0,status:"LAL leads 1-0 · G2 Tue Apr 21 · NBC · Durant out G1",round:"R1"},
+  {id:"e1",conf:"EAST",home:"Detroit Pistons",   homeSeed:"E1",away:"Orlando Magic",          awaySeed:"E8",hw:0,aw:0,status:"G1 Sun Apr 19 · 6:30 PM ET · NBC",           round:"R1"},
+  {id:"e2",conf:"EAST",home:"Boston Celtics",    homeSeed:"E2",away:"Philadelphia 76ers",     awaySeed:"E7",hw:1,aw:0,status:"BOS leads 1-0 · G2 Tue Apr 21 · Peacock",     round:"R1"},
+  {id:"e3",conf:"EAST",home:"New York Knicks",   homeSeed:"E3",away:"Atlanta Hawks",          awaySeed:"E6",hw:1,aw:0,status:"NYK leads 1-0 · G2 Mon Apr 20 · NBC",         round:"R1"},
+  {id:"e4",conf:"EAST",home:"Cleveland Cavs",    homeSeed:"E4",away:"Toronto Raptors",        awaySeed:"E5",hw:1,aw:0,status:"CLE leads 1-0 · G2 Mon Apr 20 · Peacock",      round:"R1"},
+];
+
+// (NBA.com team name resolution handled server-side in nba.js)
+
+// Player name matching is handled server-side in nba.js.
+// The frontend matches by canonical pool name returned in res.playerStats keys.
+
+// ═══════════════════════════════════════════════════════════════
+// AVATARS
+// ═══════════════════════════════════════════════════════════════
+const AVATARS = {
+  "Elliott":`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="circE"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#1a2a1a"/><ellipse cx="50" cy="88" rx="34" ry="20" fill="#5a5a5a"/><rect x="16" y="74" width="68" height="28" fill="#5a5a5a" clip-path="url(#circE)"/><rect x="43" y="62" width="14" height="14" fill="#4a2e18" rx="3"/><path d="M38 72 Q50 78 62 72" stroke="#c8a000" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="50" cy="40" r="24" fill="#5c3010"/><ellipse cx="50" cy="18" rx="22" ry="8" fill="#1a0e06"/><rect x="28" y="14" width="44" height="8" rx="3" fill="#1a0e06"/><ellipse cx="26" cy="40" rx="4" ry="5" fill="#4e2808"/><ellipse cx="74" cy="40" rx="4" ry="5" fill="#4e2808"/><ellipse cx="40" cy="38" rx="6" ry="6.5" fill="#fff"/><ellipse cx="60" cy="38" rx="6" ry="6.5" fill="#fff"/><circle cx="40" cy="39" r="4" fill="#2a1200"/><circle cx="60" cy="39" r="4" fill="#2a1200"/><circle cx="41" cy="37" r="1.5" fill="#fff"/><circle cx="61" cy="37" r="1.5" fill="#fff"/><rect x="33" y="30" width="14" height="3" rx="1.5" fill="#1a0e06"/><rect x="53" y="30" width="14" height="3" rx="1.5" fill="#1a0e06"/><ellipse cx="50" cy="47" rx="5" ry="3.5" fill="#3e1e06"/><circle cx="46" cy="47" r="2.5" fill="#3a1a04"/><circle cx="54" cy="47" r="2.5" fill="#3a1a04"/><path d="M36 54 Q50 66 64 54" stroke="#1a0e06" stroke-width="1.5" fill="#1a0e06"/><ellipse cx="50" cy="56" rx="12" ry="6" fill="#c8102e"/><rect x="38" y="53" width="24" height="5" rx="1" fill="#fff"/></svg>`,
+
+  "JD":`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="circJ"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#0d1520"/><ellipse cx="50" cy="88" rx="34" ry="20" fill="#b0b8c0"/><rect x="16" y="74" width="68" height="28" fill="#b0b8c0" clip-path="url(#circJ)"/><path d="M44 76 L50 82 L56 76" stroke="#909aa0" stroke-width="2" fill="none"/><rect x="43" y="62" width="14" height="14" fill="#d4a06a" rx="2"/><circle cx="50" cy="40" r="23" fill="#e0a870"/><ellipse cx="27" cy="40" rx="4" ry="5" fill="#d09858"/><ellipse cx="73" cy="40" rx="4" ry="5" fill="#d09858"/><path d="M22 32 Q50 10 78 32 L76 42 Q50 28 24 42 Z" fill="#111111"/><rect x="18" y="38" width="64" height="7" rx="2" fill="#0a0a0a"/><text x="50" y="37" font-family="Arial Black,sans-serif" font-weight="900" font-size="13" fill="#ffffff" text-anchor="middle">B</text><ellipse cx="40" cy="44" rx="5.5" ry="6" fill="#fff"/><ellipse cx="60" cy="44" rx="5.5" ry="6" fill="#fff"/><circle cx="40" cy="45" r="3.5" fill="#2a1800"/><circle cx="60" cy="45" r="3.5" fill="#2a1800"/><circle cx="41" cy="43" r="1.3" fill="#fff"/><circle cx="61" cy="43" r="1.3" fill="#fff"/><path d="M33 38 Q40 35 47 37" stroke="#2a1800" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M53 37 Q60 35 67 38" stroke="#2a1800" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M37 57 Q50 68 63 57" stroke="#1a0800" stroke-width="1.5" fill="#1a0800"/><ellipse cx="50" cy="59" rx="11" ry="5.5" fill="#bf4050"/><rect x="39" y="56" width="22" height="5" rx="1" fill="#fff"/></svg>`,
+
+  "Kevin":`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="circK"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#1a1200"/><ellipse cx="50" cy="88" rx="34" ry="20" fill="#e8eaf0"/><rect x="16" y="72" width="68" height="30" fill="#e8eaf0" clip-path="url(#circK)"/><path d="M40 73 L50 80 L60 73 L56 68 L50 72 L44 68 Z" fill="#d8dae8"/><rect x="43" y="60" width="14" height="14" fill="#f0c090" rx="2"/><circle cx="50" cy="39" r="23" fill="#f5c888"/><ellipse cx="27" cy="39" rx="4" ry="5" fill="#e8b870"/><ellipse cx="73" cy="39" rx="4" ry="5" fill="#e8b870"/><ellipse cx="50" cy="20" rx="23" ry="12" fill="#5a3010"/><rect x="27" y="16" width="46" height="14" fill="#5a3010" rx="4"/><path d="M27 24 Q33 18 40 22 Q47 16 54 20 Q61 14 68 19 Q74 14 78 20" stroke="#3d2008" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="34" rx="5" ry="8" fill="#5a3010"/><ellipse cx="73" cy="34" rx="5" ry="8" fill="#5a3010"/><ellipse cx="40" cy="40" rx="5.5" ry="6" fill="#fff"/><ellipse cx="60" cy="40" rx="5.5" ry="6" fill="#fff"/><circle cx="40" cy="41" r="3.5" fill="#3060a0"/><circle cx="60" cy="41" r="3.5" fill="#3060a0"/><circle cx="41" cy="39" r="1.3" fill="#fff"/><circle cx="61" cy="39" r="1.3" fill="#fff"/><path d="M33 33 Q40 30 47 32" stroke="#4a2808" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M53 32 Q60 30 67 33" stroke="#4a2808" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="57" rx="9" ry="4" fill="#8a5020" opacity=".35"/><ellipse cx="50" cy="61" rx="13" ry="6" fill="#8a5020" opacity=".3"/><path d="M40 55 Q50 60 60 55" stroke="#c08050" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+
+  "Sean":`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="circS"><circle cx="50" cy="50" r="50"/></clipPath></defs><circle cx="50" cy="50" r="50" fill="#0a0a14"/><ellipse cx="50" cy="90" rx="36" ry="20" fill="#111118"/><rect x="14" y="72" width="72" height="30" fill="#111118" clip-path="url(#circS)"/><path d="M42 74 L50 84 L58 74 L55 68 L50 72 L45 68 Z" fill="#f0f0f8"/><path d="M14 80 L38 68 L44 74 L32 86 Z" fill="#1a1a22"/><path d="M86 80 L62 68 L56 74 L68 86 Z" fill="#1a1a22"/><path d="M42 67 L50 71 L58 67 L54 63 L50 66 L46 63 Z" fill="#0a0a0a"/><rect x="43" y="60" width="14" height="13" fill="#f0c090" rx="2"/><circle cx="50" cy="39" r="23" fill="#f0c080"/><ellipse cx="27" cy="39" rx="4" ry="5" fill="#e0b070"/><ellipse cx="73" cy="39" rx="4" ry="5" fill="#e0b070"/><ellipse cx="50" cy="19" rx="22" ry="10" fill="#c8a060"/><rect x="28" y="16" width="44" height="12" fill="#c8a060" rx="4"/><ellipse cx="27" cy="32" rx="4" ry="7" fill="#c0983a"/><ellipse cx="73" cy="32" rx="4" ry="7" fill="#c0983a"/><ellipse cx="40" cy="40" rx="5.5" ry="6" fill="#fff"/><ellipse cx="60" cy="40" rx="5.5" ry="6" fill="#fff"/><circle cx="40" cy="41" r="3.5" fill="#506880"/><circle cx="60" cy="41" r="3.5" fill="#506880"/><circle cx="41" cy="39" r="1.3" fill="#fff"/><circle cx="61" cy="39" r="1.3" fill="#fff"/><path d="M33 33 Q40 30 47 32" stroke="#9a7030" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M53 32 Q60 30 67 33" stroke="#9a7030" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="57" rx="10" ry="4" fill="#c09050" opacity=".3"/><ellipse cx="50" cy="62" rx="14" ry="6" fill="#c09050" opacity=".28"/><path d="M40 56 Q50 62 60 56" stroke="#b07848" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`,
+};
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let S = {
+  tab:"standings", owners:null, matchups:null, me:null,
+  updated:new Date(), autoUpdating:false, lastFetch:null, fetchError:null,
+  fetchNote:""
+};
+
+function loadState(){
+  try{
+    const sv=sessionStorage.getItem("nba26live4");
+    if(sv){const d=JSON.parse(sv);S.owners=d.owners;S.matchups=d.matchups;S.updated=new Date(d.updated);return;}
+  }catch(e){}
+  S.owners=JSON.parse(JSON.stringify(OWNERS_INIT));
+  S.matchups=JSON.parse(JSON.stringify(MATCHUPS_INIT));
+}
+function save(){
+  try{sessionStorage.setItem("nba26live4",JSON.stringify({owners:S.owners,matchups:S.matchups,updated:S.updated}));}catch(e){}
+}
+loadState();
+
+// ═══════════════════════════════════════════════════════════════
+// LIVE SCORING — NBA.com CDN via Netlify serverless proxy
+// Browser → /api/nba/all → Netlify fn → cdn.nba.com
+// (cdn.nba.com blocks CORS; the proxy is required)
+// ═══════════════════════════════════════════════════════════════
+
+// pool player name → NBA tricode (for GP tracking)
+const NAME2TRI = {
+  "Shai Gilgeous-Alexander":"OKC","Jalen Williams":"OKC","Chet Holmgren":"OKC",
+  "Victor Wembanyama":"SAS","De'Aaron Fox":"SAS","Stephon Castle":"SAS",
+  "Jamal Murray":"DEN","Nikola Jokic":"DEN",
+  "Kevin Durant":"HOU","James Harden":"CLE",
+  "Jayson Tatum":"BOS","Payton Pritchard":"BOS","Derrick White":"BOS","Jaylen Brown":"BOS",
+  "Jalen Brunson":"NYK","Karl-Anthony Towns":"NYK",
+  "Cade Cunningham":"DET","Jalen Duren":"DET",
+  "Donovan Mitchell":"CLE","Anthony Edwards":"MIN",
+};
+
+async function fetchLiveScores(){
+  S.autoUpdating=true; S.fetchError=null; S.fetchNote=""; render();
+  try{
+    // Single call to our Netlify proxy → cdn.nba.com scoreboard + all box scores
+    const res = await fetch("/api/nba/all").then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); });
+
+    // ── 1. Series records from scoreboard ──────────────────────
+    if(res.series){
+      Object.keys(res.series).forEach(mid=>{
+        const d=res.series[mid];
+        const m=S.matchups.find(x=>x.id===mid);
+        if(!m) return;
+        m.hw=d.homeWins||0;
+        m.aw=d.awayWins||0;
+        if(d.homeTeam&&m.home==="TBD") m.home=d.homeTeam;
+        if(d.awayTeam&&m.away==="TBD") m.away=d.awayTeam;
+      });
+    }
+
+    // ── 2. Live status badges ───────────────────────────────────
+    // Reset any previous live badges first
+    S.owners.forEach(o=>o.players.forEach(p=>{
+      if(p.status==="playing") p.status="active";
+    }));
+    if(res.games){
+      res.games.forEach(g=>{
+        if(g.gameStatus!==2) return; // 2 = in-progress
+        const ht=g.homeTeam&&g.homeTeam.name;
+        const at=g.awayTeam&&g.awayTeam.name;
+        S.owners.forEach(o=>o.players.forEach(p=>{
+          if(p.status==="elim"||p.status==="injured") return;
+          if(p.nbaTeam===ht||p.nbaTeam===at) p.status="playing";
+        }));
+      });
+    }
+
+    // ── 3. Player points + GP from box scores ──────────────────
+    if(res.playerStats){
+      S.owners.forEach(o=>o.players.forEach(p=>{
+        // Try exact canonical name first (accent-stripped in nba.js)
+        let ps=res.playerStats[p.name] || res.playerStats[strip(p.name)];
+
+        // Fuzzy fallback: scan all keys for matching last name + first initial
+        if(!ps){
+          const normTarget=strip(p.name).toLowerCase();
+          const tParts=normTarget.split(/\s+/);
+          const tLast=tParts[tParts.length-1];
+          const tFirst=tParts[0]||"";
+          for(const key of Object.keys(res.playerStats)){
+            const normKey=strip(key).toLowerCase();
+            if(normKey.indexOf(tLast)===-1) continue;
+            if(normKey.indexOf(tFirst.slice(0,3))!==-1||tLast.length>6){ ps=res.playerStats[key]; break; }
+          }
+        }
+
+        if(ps){
+          // displayPts = cumulative completed pts + live pts-in-progress
+          const total = ps.displayPts!=null ? ps.displayPts : (ps.pts||0);
+          if(total >= p.pts){ p.pts=total; p.liveApprox=ps.isLiveApprox||false; }
+          if(ps.live && p.status!=="elim" && p.status!=="injured") p.status="playing";
+          if((ps.games||0)>p.games) p.games=ps.games;
+        }
+      }));
+    }
+
+    // ── 4. GP from teamGP (covers DNP / injured players too) ───
+    if(res.teamGP){
+      S.owners.forEach(o=>o.players.forEach(p=>{
+        const tri=NAME2TRI[p.name];
+        const tg=(tri&&res.teamGP[tri])||0;
+        if(tg>p.games) p.games=tg;
+      }));
+    }
+
+    // ── 5. Auto-eliminate when a series reaches 4-0 or 4-x ────
+    S.matchups.forEach(m=>{
+      if(m.hw<4&&m.aw<4) return;
+      const elim  =m.hw===4?m.away:m.home;
+      const winner=m.hw===4?m.home:m.away;
+      S.owners.forEach(o=>o.players.forEach(p=>{
+        if(p.nbaTeam===elim   &&p.status!=="injured") p.status="elim";
+        if(p.nbaTeam===winner &&p.status==="elim")    p.status="active";
+      }));
+    });
+
+    S.lastFetch=new Date(); S.updated=new Date();
+    const errCount=Object.keys(res.errors||{}).length;
+    S.fetchNote=errCount ? `${errCount} box score error(s)` : "";
+    save();
+  }catch(err){
+    // If the Netlify proxy isn't running (e.g. local file open), surface a clear message
+    S.fetchError=err.message.includes("Failed to fetch")||err.message.includes("NetworkError")
+      ? "Proxy unavailable — deploy to Netlify or run `netlify dev` locally"
+      : "NBA.com fetch failed: "+err.message;
+  }finally{
+    S.autoUpdating=false; render();
+    setTimeout(fetchLiveScores,60000);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+const RANK_LABELS=["1ST","2ND","3RD","4TH"];
+function totalPts(o){return o.players.reduce((s,p)=>s+(p.pts||0),0);}
+function ranked(){return [...S.owners].sort((a,b)=>totalPts(b)-totalPts(a));}
+function statusClass(s){return {active:"p-act",playing:"p-live",injured:"p-inj",elim:"p-elim"}[s]||"p-act";}
+function statusLabel(s){return {active:"ACTIVE",playing:"LIVE",injured:"INJ",elim:"ELIM"}[s]||"ACTIVE";}
+function poolForTeam(t){const r=[];S.owners.forEach(o=>o.players.forEach(p=>{if(p.nbaTeam===t)r.push({p,o});}));return r;}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════════════
+function render(){
+  const rank=ranked();
+  const maxP=Math.max(...rank.map(totalPts),1);
+
+  let h=`
+  <div class="hd">
+    <div class="hd-i">
+      <div class="nba-b">NBA</div>
+      <div>
+        <div class="hd-title">2026 PLAYOFFS POOL</div>
+        <div class="hd-sub">ELLIOTT · JD · KEVIN · SEAN</div>
+      </div>
+      <div class="hd-r">
+        ${S.autoUpdating?`<div class="hd-upd"><span class="live-dot"></span>Fetching live data...</div>`:""}
+        <div class="hd-upd">Updated ${S.updated.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}</div>
+        <div class="hd-upd">${S.updated.toLocaleDateString([],{month:'short',day:'numeric'})}</div>
+      </div>
+    </div>
+  </div>
+  <div class="stripe"></div>
+  <div class="refresh-bar">
+    <div>
+      ${S.fetchError?`<span style="color:#f87171">⚠ ${S.fetchError}</span>`:
+        S.lastFetch?`<span class="live-dot"></span>Live · NBA.com · synced ${S.lastFetch.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})} · auto-refresh every 60s${S.fetchNote?' · '+S.fetchNote:''}`:
+        `<span style="color:var(--dim)">↻ Fetching live NBA.com data...</span>`}
+    </div>
+    <button class="refresh-btn" onclick="manualRefresh()">↻ Sync Now</button>
+  </div>
+  <div class="tabs">
+    <div class="tab${S.tab==="standings"?" active":""}" onclick="setTab('standings')">Standings</div>
+    <div class="tab${S.tab==="matchups"?" active":""}" onclick="setTab('matchups')">Matchups</div>
+    <div class="tab${S.tab==="rosters"?" active":""}" onclick="setTab('rosters')">Rosters</div>
+    <div class="tab${S.tab==="gamelog"?" active":""}" onclick="setTab('gamelog')">📋 Game Log</div>
+    <div class="tab race-tab${S.tab==="race"?" active":""}" onclick="setTab('race')">🏆 Race to the Cup</div>
+    <div class="tab${S.tab==="update"?" active":""}" onclick="setTab('update')">+ Update</div>
+  </div>
+  <div class="main">`;
+
+  // ── STANDINGS ──
+  if(S.tab==="standings"){
+    h+=`<div class="sc-grid">`;
+    rank.forEach((o,ri)=>{
+      const pts=totalPts(o),frac=pts/maxP;
+      h+=`<div class="sc" style="border-left:3px solid ${o.color}">
+        <div class="sc-rank" style="color:${o.color}">${RANK_LABELS[ri]}</div>
+        <div class="sc-owner" style="color:${o.color}">${o.name}</div>
+        <div class="sc-pts" style="color:${o.color}">${pts.toLocaleString()}</div>
+        <div class="sc-lbl">total pts</div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(Math.round(frac*100),2)}%;background:${o.color}"></div></div>
+      </div>`;
+    });
+    h+=`</div>`;
+
+    const all=[];
+    S.owners.forEach(o=>o.players.forEach(p=>all.push({...p,ownerName:o.name,ownerColor:o.color})));
+    all.sort((a,b)=>b.pts-a.pts);
+
+    h+=`<div class="shd"><div class="shd-l"></div><div class="shd-txt">Player Leaderboard — names link to ESPN</div><div class="shd-l"></div></div>`;
+    h+=`<div class="tbl-wrap"><table>
+      <thead><tr><th>#</th><th>Player</th><th>Series</th><th class="r">PTS</th><th class="r">GP</th><th class="r">Reg PPG</th><th class="r">Status</th></tr></thead><tbody>`;
+    all.forEach((p,i)=>{
+      h+=`<tr>
+        <td style="color:var(--dim);font-size:11px">${i+1}</td>
+        <td><a href="${espnUrl(p.name)}" target="_blank" rel="noopener" class="plink">
+          <div class="pname">${p.name} ↗</div></a>
+          <div class="pteam-r"><span class="owner-dot" style="background:${p.ownerColor}"></span>${p.ownerName} · ${p.nbaTeam} · ${p.seed}</div></td>
+        <td><div style="font-size:11px;font-weight:600;color:var(--wht)">${p.seed} vs ${p.oppSeed}</div>
+          <div style="font-size:10px;color:var(--mid)">${p.opp}</div></td>
+        <td class="r pts-v" style="color:${p.ownerColor}">${p.liveApprox?"~":""}${p.pts}</td>
+        <td class="r" style="color:var(--mid)">${p.games}</td>
+        <td class="r">${p.ppg.toFixed(1)}</td>
+        <td class="r"><span class="pill ${statusClass(p.status)}">${statusLabel(p.status)}</span></td>
+      </tr>`;
+    });
+    h+=`</tbody></table></div>`;
+  }
+
+  // ── MATCHUPS ──
+  if(S.tab==="matchups"){
+    ["WEST","EAST"].forEach(conf=>{
+      h+=`<div class="shd"><div class="shd-l"></div><div class="shd-txt">${conf}ERN CONFERENCE · FIRST ROUND</div><div class="shd-l"></div></div>`;
+      S.matchups.filter(m=>m.conf===conf).forEach(m=>{
+        const won=m.hw===4||m.aw===4;
+        const winner=m.hw===4?m.home:m.aw===4?m.away:null;
+        const chips=[...poolForTeam(m.away),...poolForTeam(m.home)];
+        let dotH=`<div class="m-vs">VS</div><div class="dot-row">`;
+        for(let i=0;i<4;i++) dotH+=`<div class="sd${i<m.hw?" h":""}"></div>`;
+        dotH+=`</div><div style="font-size:9px;color:var(--dim);text-align:center;margin:2px 0">HOME</div><div class="dot-row">`;
+        for(let i=0;i<4;i++) dotH+=`<div class="sd${i<m.aw?" a":""}"></div>`;
+        dotH+=`</div><div style="font-size:9px;color:var(--dim);text-align:center;margin-top:2px">AWAY</div>`;
+        h+=`<div class="mc">
+          <div class="mc-top">
+            <div class="mc-conf">${m.round} · ${conf}</div>
+            <div class="mc-series-lbl" style="color:${won?"#4ade80":"var(--gold)"}">
+              ${won?`${winner} ADVANCE`:`SERIES ${m.hw}-${m.aw}`}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="mc-status">${m.status}</div>
+              <button class="edit-btn" onclick="openME('${m.id}')">EDIT</button>
+            </div>
+          </div>
+          <div class="mc-body">
+            <div>
+              <div class="m-seed">${m.awaySeed} · AWAY</div>
+              <div class="m-name" style="text-align:right">${m.away}</div>
+              <div class="m-rec" style="text-align:right">${m.aw} wins</div>
+            </div>
+            <div class="m-dots-col">${dotH}</div>
+            <div>
+              <div class="m-seed">${m.homeSeed} · HOME</div>
+              <div class="m-name">${m.home}</div>
+              <div class="m-rec">${m.hw} wins</div>
+            </div>
+          </div>`;
+        if(chips.length){
+          h+=`<div class="mc-pool"><div class="pool-lbl">Pool players in this series</div><div class="chips">`;
+          chips.forEach(({p,o})=>{
+            h+=`<a href="${espnUrl(p.name)}" target="_blank" rel="noopener">
+              <div class="chip" style="background:${o.color}18;border-color:${o.color}44;color:${o.color}">
+                <span style="width:6px;height:6px;border-radius:50%;background:${o.color};display:inline-block"></span>
+                ${p.name} <span style="opacity:.6;font-size:9px">· ${o.name}</span>
+              </div></a>`;
+          });
+          h+=`</div></div>`;
+        }
+        h+=`</div>`;
+      });
+    });
+  }
+
+  // ── ROSTERS ──
+  if(S.tab==="rosters"){
+    rank.forEach((o,ri)=>{
+      const pts=totalPts(o);
+      h+=`<div class="t-block">
+        <div class="t-hdr" style="border-left:3px solid ${o.color}">
+          <div class="t-rank" style="color:${o.color}">${RANK_LABELS[ri]}</div>
+          <div class="t-owner">${o.name}</div>
+          <div class="t-total">
+            <div class="t-pts" style="color:${o.color}">${pts} <span style="font-size:11px;color:var(--dim)">PTS</span></div>
+            <div class="t-lbl-s">total</div>
+          </div>
+        </div>
+        <div class="tbl-wrap" style="border:none;border-radius:0;margin:0"><table>
+          <thead><tr><th>Player</th><th>Series</th><th class="r">PTS</th><th class="r">GP</th><th class="r">Reg PPG</th><th class="r">Status</th></tr></thead><tbody>`;
+      o.players.forEach(p=>{
+        h+=`<tr>
+          <td><a href="${espnUrl(p.name)}" target="_blank" rel="noopener" class="plink">
+            <div class="pname">${p.name} ↗</div></a>
+            <div class="pteam-r">${p.nbaTeam} · ${p.seed}</div></td>
+          <td><div style="font-size:11px;font-weight:600;color:var(--wht)">${p.seed} vs ${p.oppSeed}</div>
+            <div style="font-size:10px;color:var(--mid)">${p.opp}</div></td>
+          <td class="r pts-v" style="color:${o.color}">${p.liveApprox?"~":""}${p.pts}</td>
+          <td class="r" style="color:var(--mid)">${p.games}</td>
+          <td class="r">${p.ppg.toFixed(1)}</td>
+          <td class="r"><span class="pill ${statusClass(p.status)}">${statusLabel(p.status)}</span></td>
+        </tr>`;
+      });
+      h+=`</tbody></table></div></div>`;
+    });
+  }
+
+  // ── GAME LOG ──
+  if(S.tab==="gamelog"){
+    // Find max games played across all players
+    const allPlayers=[];
+    S.owners.forEach(o=>o.players.forEach(p=>allPlayers.push({...p,ownerName:o.name,ownerColor:o.color})));
+    const maxG=Math.max(...allPlayers.map(p=>(p.gamelog||[]).length),0);
+    const gameNums=[...Array(maxG)].map((_,i)=>i+1);
+
+    h+=`<div class="shd"><div class="shd-l"></div><div class="shd-txt">Per-Game Points — verified box scores · hover/tap for notes</div><div class="shd-l"></div></div>`;
+    h+=`<div class="tbl-wrap"><table style="min-width:${400+maxG*60}px">
+      <thead><tr>
+        <th>Player</th><th>Owner</th><th>Team</th>
+        ${gameNums.map(g=>`<th class="r">G${g}</th>`).join("")}
+        <th class="r">Total</th><th class="r">GP</th>
+      </tr></thead><tbody>`;
+
+    // Sort by total pts desc
+    allPlayers.sort((a,b)=>b.pts-a.pts);
+    allPlayers.forEach(p=>{
+      const gl=p.gamelog||[];
+      const gamesCells=gameNums.map(g=>{
+        const entry=gl.find(e=>e.g===g);
+        if(!entry) return `<td class="r" style="color:var(--dim)">—</td>`;
+        if(entry.pts==="DNP") return `<td class="r"><span style="font-size:9px;color:var(--dim);font-family:'Barlow Condensed',sans-serif;font-weight:700;letter-spacing:1px"${entry.note?` title="${entry.note}"`:""}">DNP</span></td>`;
+        const hi=entry.pts>=30?'style="color:var(--gold);font-weight:900"':entry.pts>=20?'style="color:var(--wht)"':'';
+        const note=entry.note?` title="${entry.note}"` :"";
+        return `<td class="r"><span class="pts-v" ${hi}${note} style="font-size:14px;cursor:${entry.note?'help':'default'}">${entry.pts}</span>${entry.note?`<span style="font-size:8px;color:var(--dim);display:block;line-height:1">${entry.note}</span>`:""}</td>`;
+      }).join("");
+
+      h+=`<tr>
+        <td>
+          <a href="${espnUrl(p.name)}" target="_blank" rel="noopener" class="plink">
+            <div class="pname">${p.name} ↗</div>
+          </a>
+          <div class="pteam-r">${p.nbaTeam} · ${p.seed}</div>
+        </td>
+        <td><span class="owner-dot" style="background:${p.ownerColor}"></span><span style="font-size:11px;font-weight:600;color:${p.ownerColor}">${p.ownerName}</span></td>
+        <td style="font-size:11px;color:var(--mid)">${p.nbaTeam}</td>
+        ${gamesCells}
+        <td class="r"><span class="pts-v" style="color:${p.ownerColor}">${p.pts}</span></td>
+        <td class="r" style="color:var(--mid);font-size:12px">${p.games}</td>
+      </tr>`;
+    });
+
+    // Owner subtotals per game
+    h+=`<tr style="background:#0a0f1c;border-top:2px solid var(--bdr)">
+      <td colspan="3" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:1px;color:var(--dim)">OWNER TOTALS PER GAME</td>
+      ${gameNums.map(g=>{
+        // sum pts per owner per game
+        return `<td class="r"></td>`;
+      }).join("")}
+      <td class="r"></td><td class="r"></td>
+    </tr>`;
+    S.owners.forEach(o=>{
+      const gameTotals=gameNums.map(g=>{
+        let sum=0;
+        o.players.forEach(p=>{
+          const gl=p.gamelog||[];
+          const entry=gl.find(e=>e.g===g);
+          if(entry&&typeof entry.pts==="number") sum+=entry.pts;
+        });
+        return sum;
+      });
+      h+=`<tr style="background:rgba(${o.color.replace('#','').match(/../g).map(x=>parseInt(x,16)).join(',')},0.06)">
+        <td colspan="3" style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px;color:${o.color}">${o.name}</td>
+        ${gameTotals.map(t=>`<td class="r"><span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;color:${o.color}">${t||"—"}</span></td>`).join("")}
+        <td class="r"><span class="pts-v" style="color:${o.color}">${totalPts(o)}</span></td>
+        <td class="r"></td>
+      </tr>`;
+    });
+
+    h+=`</tbody></table></div>
+    <div style="font-size:10px;color:var(--dim);text-align:center;margin-top:8px">
+      Highlighted in <span style="color:var(--gold);font-weight:700">gold</span> = 30+ pts · 
+      <span style="color:var(--wht)">white</span> = 20+ pts · 
+      DNP = Did Not Play · hover game cells for notes
+    </div>`;
+  }
+
+  // ── RACE TO THE CUP ──
+  if(S.tab==="race"){
+    const raceRank=ranked();
+    const projMax=Math.max(...S.owners.map(o=>o.players.reduce((s,p)=>s+p.ppg*22,0)),2000);
+    const TARGET=Math.round(projMax);
+    h+=`<div class="race-wrap">
+      <div class="race-title">🏆 RACE TO THE CUP</div>
+      <div class="race-sub">2026 NBA PLAYOFFS POINTS POOL · FIRST TO THE TROPHY WINS</div>
+      <div class="race-track">
+        <div class="race-header">
+          <div class="race-header-title">2026 PLAYOFFS POINTS RACE</div>
+          <div class="race-pts-needed">Target: ~${TARGET.toLocaleString()} projected max pts</div>
+        </div>
+        <div class="trophy-zone">
+          <div class="trophy-label">FINISH LINE</div>
+          <div class="trophy-icon">🏆</div>
+        </div>`;
+    raceRank.forEach((o,ri)=>{
+      const pts=totalPts(o);
+      const frac=Math.min(pts/TARGET,0.97);
+      const pct=Math.max(Math.round(frac*100),4);
+      h+=`<div class="lane">
+        <div class="lane-rank" style="color:${o.color}">${ri+1}</div>
+        <div class="lane-name" style="color:${o.color}">${o.name}</div>
+        <div class="lane-track">
+          <div class="lane-fill" style="width:${pct}%;background:linear-gradient(90deg,${o.color}33,${o.color}88)">
+            <div class="lane-avatar" style="border-color:${o.color}">${AVATARS[o.name]||`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="${o.color}"/><text x="50" y="65" font-size="40" text-anchor="middle" fill="white">${o.name[0]}</text></svg>`}</div>
+          </div>
+          <div class="lane-pts" style="opacity:${pts>0?1:0.3}">${pts>0?pts.toLocaleString():"0"}<span class="lane-pts-small">pts</span></div>
+          <div class="finish-line"></div>
+        </div>
+      </div>`;
+    });
+    h+=`<div class="race-legend">${raceRank.map(o=>`<div class="legend-item"><div class="legend-dot" style="background:${o.color}"></div><span style="color:${o.color};font-weight:600">${o.name}</span><span>${totalPts(o).toLocaleString()} pts</span></div>`).join("")}</div></div>`;
+
+    // Gap analysis
+    const leader=totalPts(raceRank[0]);
+    h+=`<div class="shd" style="margin-top:16px"><div class="shd-l"></div><div class="shd-txt">Points Gap Analysis</div><div class="shd-l"></div></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th>Owner</th><th class="r">Total Pts</th><th class="r">Behind Leader</th><th class="r">Proj Remaining</th><th class="r">Active Players</th></tr></thead><tbody>`;
+    raceRank.forEach((o,ri)=>{
+      const pts=totalPts(o);
+      const projRem=o.players.filter(p=>p.status!=="elim").reduce((s,p)=>s+p.ppg*8,0);
+      const activeCt=o.players.filter(p=>p.status!=="elim").length;
+      h+=`<tr>
+        <td><span class="owner-dot" style="background:${o.color}"></span><strong style="color:${o.color}">${o.name}</strong></td>
+        <td class="r pts-v" style="color:${o.color}">${pts.toLocaleString()}</td>
+        <td class="r" style="color:${ri===0?"#4ade80":"var(--nr)"}">${ri===0?"LEADER":`-${(leader-pts).toLocaleString()}`}</td>
+        <td class="r" style="color:var(--mid)">+~${Math.round(projRem).toLocaleString()}</td>
+        <td class="r" style="color:${activeCt>=4?"#4ade80":activeCt>=3?"var(--gold)":"var(--nr)"}">${activeCt}/5</td>
+      </tr>`;
+    });
+    h+=`</tbody></table></div></div>`;
+  }
+
+  // ── UPDATE TAB ──
+  if(S.tab==="update"){
+    h+=`<div class="shd"><div class="shd-l"></div>
+      <div class="shd-txt">Points auto-sync from ESPN every 60s <span style="background:rgba(0,200,0,.12);color:#4ade80;border:1px solid rgba(0,200,0,.25);font-size:9px;padding:2px 6px;border-radius:10px;font-weight:700">AUTO</span> &nbsp;·&nbsp; Override manually below</div>
+      <div class="shd-l"></div></div>`;
+    S.owners.forEach((o,oi)=>{
+      h+=`<div class="upd-blk">
+        <div class="upd-hdr" style="border-left:3px solid ${o.color}">
+          <div style="width:9px;height:9px;border-radius:50%;background:${o.color}"></div>
+          <div style="font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:15px;color:${o.color}">${o.name}</div>
+          <div style="margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:16px;color:${o.color}">${totalPts(o)} pts</div>
+        </div>`;
+      o.players.forEach((p,pi)=>{
+        h+=`<div class="upd-row">
+          <div>
+            <a href="${espnUrl(p.name)}" target="_blank" rel="noopener" class="plink">
+              <div class="pname" style="font-size:12px">${p.name} ↗</div>
+            </a>
+            <div style="font-size:10px;color:var(--mid)">${p.nbaTeam} · ${p.seed} vs ${p.oppSeed} · Reg PPG: ${p.ppg.toFixed(1)}</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:flex-start">
+            <div class="inp-grp">
+              <input class="inp" type="number" min="0" value="${p.pts}" onchange="upd(${oi},${pi},'pts',+this.value)">
+              <div class="inp-lbl">Total Pts</div>
+            </div>
+            <div class="inp-grp">
+              <input class="inp" type="number" min="0" value="${p.games}" onchange="upd(${oi},${pi},'games',+this.value)">
+              <div class="inp-lbl">Games</div>
+            </div>
+            <div class="inp-grp">
+              <select class="inp" onchange="upd(${oi},${pi},'status',this.value)">
+                <option value="active"${p.status==="active"?" selected":""}>Active</option>
+                <option value="playing"${p.status==="playing"?" selected":""}>Live</option>
+                <option value="injured"${p.status==="injured"?" selected":""}>Injured</option>
+                <option value="elim"${p.status==="elim"?" selected":""}>Elim</option>
+              </select>
+              <div class="inp-lbl">Status</div>
+            </div>
+          </div>
+        </div>`;
+      });
+      h+=`</div>`;
+    });
+  }
+
+  h+=`</div>`; // .main
+
+  // ── EDIT MATCHUP MODAL ──
+  if(S.me){
+    const m=S.matchups.find(x=>x.id===S.me);
+    if(m){
+      h+=`<div class="ov" onclick="closeME()">
+        <div class="modal" onclick="event.stopPropagation()">
+          <div class="modal-hd">Edit Series <button class="modal-x" onclick="closeME()">×</button></div>
+          <div class="modal-body">
+            <div class="modal-2col">
+              <div>
+                <div class="modal-seed">${m.awaySeed} · Away</div>
+                <div class="modal-tname">${m.away}</div>
+                <div class="inp-grp" style="text-align:left">
+                  <input class="inp" type="number" min="0" max="4" id="me-aw" value="${m.aw}">
+                  <div class="inp-lbl">Away wins</div>
+                </div>
+              </div>
+              <div class="modal-vs">VS</div>
+              <div style="text-align:right">
+                <div class="modal-seed">${m.homeSeed} · Home</div>
+                <div class="modal-tname">${m.home}</div>
+                <div class="inp-grp" style="text-align:right">
+                  <input class="inp" type="number" min="0" max="4" id="me-hw" value="${m.hw}">
+                  <div class="inp-lbl">Home wins</div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="inp-lbl" style="text-align:left;margin-bottom:4px">Status / Schedule</div>
+              <input class="inp" id="me-status" value="${m.status}" style="width:100%;text-align:left;padding-left:8px">
+            </div>
+          </div>
+          <div class="modal-foot">
+            <button class="btn-cancel" onclick="closeME()">Cancel</button>
+            <button class="btn-save" onclick="saveME('${m.id}')">Save</button>
+          </div>
+        </div>
+      </div>`;
+    }
+  }
+
+  document.getElementById("app").innerHTML=h;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════════
+function setTab(t){S.tab=t;render();}
+function upd(oi,pi,field,val){S.owners[oi].players[pi][field]=val;S.updated=new Date();save();render();}
+function openME(id){S.me=id;render();}
+function closeME(){S.me=null;render();}
+function saveME(id){
+  const idx=S.matchups.findIndex(m=>m.id===id);
+  if(idx<0) return;
+  S.matchups[idx].hw=Math.min(4,Math.max(0,+(document.getElementById("me-hw").value)||0));
+  S.matchups[idx].aw=Math.min(4,Math.max(0,+(document.getElementById("me-aw").value)||0));
+  S.matchups[idx].status=document.getElementById("me-status").value;
+  const m=S.matchups[idx];
+  if(m.hw===4||m.aw===4){
+    const eliminatedTeam=m.hw===4?m.away:m.home;
+    S.owners.forEach(o=>o.players.forEach(p=>{if(p.nbaTeam===eliminatedTeam) p.status="elim";}));
+  }
+  S.me=null;S.updated=new Date();save();render();
+}
+
+let _refreshing=false;
+async function manualRefresh(){
+  if(_refreshing) return;
+  _refreshing=true;
+  await fetchLiveScores();
+  _refreshing=false;
+}
+
+// ── Boot ──
+render();
+setTimeout(()=>fetchLiveScores(),800);
+</script>
+</body>
+</html>
